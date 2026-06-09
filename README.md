@@ -11,7 +11,11 @@ The reference implementation of Fix is the Perl [LibreCat/Catmandu](https://meta
 
 ## Installation
 
-This package is not yet published to npm. Install it directly from the
+```
+npm install catmandu-fix-js
+```
+
+Or install the development version directly from the
 [Codeberg repository](https://codeberg.org/phochste/catmandu-fix-js):
 
 ```
@@ -130,6 +134,10 @@ compileFix('shout(title)')({ title: 'hi' });   // => { title: 'HI!' }
 The low-level building blocks are exported too: `Path` (the
 `Catmandu::Path::simple` engine — `getter`/`setter`/`creator`/`updater`/`deleter`/`rewrite`),
 `parseFix`, `buildFix`, `buildCondition`, `buildBind`, and the `REJECT` sentinel.
+
+## Cheat Sheet
+
+See the https://librecat.org/assets/catmandu_cheat_sheet.pdf for an overview of Catmandu Fix functions.
 
 ## Supported Fix functions
 
