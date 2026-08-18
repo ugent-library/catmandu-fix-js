@@ -59,14 +59,14 @@ export function marcForEachSub(row: string[] | undefined , fun: (code:string, va
 // The tag and subfield regex derived from a field-path depend only on the
 // path string, so compile them once per distinct path. Field-paths form a
 // tiny fixed set (a handful of MARC tags), so this cache stays small.
-const findCache = new Map<string, { tagName: string, subRegex: RegExp }>();
+const findCache = new Map<string, { tagName: RegExp, subRegex: RegExp }>();
 
-function parseFind(find: string): { tagName: string, subRegex: RegExp } {
+function parseFind(find: string): { tagName: RegExp, subRegex: RegExp } {
     let parsed = findCache.get(find);
     if (!parsed) {
-        const tagName = find.substring(0, 3);
+        const tagName = find.substring(0, 3).replaceAll(/\*/g,'.');
         const subMatch = find.substring(3) ? find.substring(3).split("").join("|") : ".*";
-        parsed = { tagName, subRegex: new RegExp(`^${subMatch}$`) };
+        parsed = { tagName: new RegExp(`^${tagName}$`), subRegex: new RegExp(`^${subMatch}$`) };
         findCache.set(find, parsed);
     }
     return parsed;
@@ -85,7 +85,7 @@ export function marcmap(record: string[][], find: string, opts: MARCMapOpts = {}
     const { tagName, subRegex } = parseFind(find);
 
     for (const row of record) {
-        if (row[0] === tagName) {
+        if (row[0] && row[0].match(tagName)) {
             results.push(marcsubfields(row,subRegex).join(fullOpts.join_char));
         }
     }
@@ -102,7 +102,7 @@ export function marcmapList(record: string[][], find: string) : string[] {
     const { tagName, subRegex } = parseFind(find);
     const results : string[] = [];
     for (const row of record) {
-        if (row[0] === tagName) results.push(...marcsubfields(row, subRegex));
+        if (row[0] && row[0].match(tagName)) results.push(...marcsubfields(row, subRegex));
     }
     return results;
 }
