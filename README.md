@@ -3,6 +3,12 @@
 > ⚠️ **Research software — not intended for production use.** 
 > APIs, CLI flags, and behavior may change without notice.
 
+> ⚠️ **How this code was made :** all code in this repository was generated
+> by Claude from my prompts. I did not write code by hand, except the
+> documentation and the test data.   
+> What I did: created tests, reviewed the user facing program, critically checking
+> every result. 
+
 A JavaScript / TypeScript implementation of the **[Catmandu Fix language](https://github.com/LibreCat/Catmandu/wiki/Fix-language)** — a small declarative DSL for transforming JSON-like records. Fix is to JSON what XSLT is to XML.
 
 The reference implementation of Fix is the Perl [LibreCat/Catmandu](https://metacpan.org/pod/Catmandu) data toolkit. This package is a faithful port of a useful subset of that language, compiled to plain JavaScript functions so it can be embedded in any Node.js project. 
@@ -189,10 +195,3 @@ const rec = {
 compileFix('marc_map(245a, title)')(rec);
 // => rec.title === 'The title'
 ```
-
-## License
-
-[MIT](./LICENSE) © Patrick Hochstenbach
-
-Fix is a language of the [LibreCat](https://librecat.org/) project; this is an
-independent JavaScript port and is not affiliated with or endorsed by LibreCat.
